@@ -1,6 +1,6 @@
-# CodeSnap Local
+# LocalSnap
 
-![CodeSnap Local 输出：Catppuccin Mocha 背景上的一段 Rust 代码](assets/hero.png)
+![LocalSnap 输出：Catppuccin Mocha 背景上的一段 Rust 代码](assets/hero.png)
 
 [English](README.md) · [Русский](README.ru.md) · **简体中文** · [网站](https://bug0rig.github.io/LocalSnap/)
 
@@ -16,9 +16,9 @@
 
 ---
 
-## 为什么选择 CodeSnap Local
+## 为什么选择 LocalSnap
 
-| | 云端截图工具 | CodeSnap Local |
+| | 云端截图工具 | LocalSnap |
 | --- | --- | --- |
 | 代码去了哪里 | 上传到别人的服务器 | 始终留在你的磁盘上 |
 | 需要账号 | 通常需要 | 从不需要 |
@@ -60,7 +60,7 @@ npm run install:zed      # Zed 任务和快捷键，加上 CLI 包装脚本
 或者不安装任何东西，直接试用 CLI：
 
 ```sh
-./bin/codesnap-local --file src/core/render.js --lines 1-12 --out shot.png
+./bin/localsnap --file src/core/render.js --lines 1-12 --out shot.png
 ```
 
 ```
@@ -98,16 +98,16 @@ npm run install:vscode
 
 ```sh
 npm run package:vscode
-code --install-extension codesnap-local-0.1.0.vsix
+code --install-extension localsnap-0.1.0.vsix
 ```
 
 ### 命令
 
 | 命令 | 作用 | 快捷键 |
 | --- | --- | --- |
-| `CodeSnap Local: Capture Selection` | 截取选区；没有选区时截取整个文件 | `Ctrl+Alt+C` / `Cmd+Alt+C` |
-| `CodeSnap Local: Capture Whole File` | 截取整个文档 | — |
-| `CodeSnap Local: Open Last Preview` | 重新打开最近一次截图的预览 | — |
+| `LocalSnap: Capture Selection` | 截取选区；没有选区时截取整个文件 | `Ctrl+Alt+C` / `Cmd+Alt+C` |
+| `LocalSnap: Capture Whole File` | 截取整个文档 | — |
+| `LocalSnap: Open Last Preview` | 重新打开最近一次截图的预览 | — |
 
 两个截图命令也出现在编辑器右键菜单中。
 
@@ -119,27 +119,27 @@ code --install-extension codesnap-local-0.1.0.vsix
 
 | 设置 | 默认值 | 说明 |
 | --- | --- | --- |
-| `codesnapLocal.outputDirectory` | `""` | PNG 保存位置。相对路径基于工作区；空值表示 `<系统临时目录>/codesnap-local` |
-| `codesnapLocal.copyToClipboard` | `true` | 每次截图都复制到剪贴板 |
-| `codesnapLocal.openPreview` | `true` | 截图后打开预览面板 |
+| `localsnap.outputDirectory` | `""` | PNG 保存位置。相对路径基于工作区；空值表示 `<系统临时目录>/localsnap` |
+| `localsnap.copyToClipboard` | `true` | 每次截图都复制到剪贴板 |
+| `localsnap.openPreview` | `true` | 截图后打开预览面板 |
 
 一个简单的 `settings.json` 示例：
 
 ```json
 {
-  "codesnapLocal.theme": "catppuccin-mocha",
-  "codesnapLocal.background": "custom",
-  "codesnapLocal.backgroundColorFrom": "#1e1e2e",
-  "codesnapLocal.backgroundColorTo": "#11111b",
-  "codesnapLocal.watermark": "@yourhandle"
+  "localsnap.theme": "catppuccin-mocha",
+  "localsnap.background": "custom",
+  "localsnap.backgroundColorFrom": "#1e1e2e",
+  "localsnap.backgroundColorTo": "#11111b",
+  "localsnap.watermark": "@yourhandle"
 }
 ```
 
 ### 继承编辑器设置
 
-默认情况下，CodeSnap Local 会从 VS Code 读取 `workbench.colorTheme`、`editor.fontFamily`、`editor.fontSize`、`editor.lineHeight` 和 `editor.tabSize` 并用于截图。只有你明确配置的 `codesnapLocal.*` 设置才会覆盖编辑器。未设置的项会继续跟随编辑器，包括切换主题时。
+默认情况下，LocalSnap 会从 VS Code 读取 `workbench.colorTheme`、`editor.fontFamily`、`editor.fontSize`、`editor.lineHeight` 和 `editor.tabSize` 并用于截图。只有你明确配置的 `localsnap.*` 设置才会覆盖编辑器。未设置的项会继续跟随编辑器，包括切换主题时。
 
-如果所选主题没有在已安装的扩展中找到，会使用内置的 GitHub Dark。你也可以随时把 `codesnapLocal.theme` 设为[下方列表](#主题)中的内置主题。
+如果所选主题没有在已安装的扩展中找到，会使用内置的 GitHub Dark。你也可以随时把 `localsnap.theme` 设为[下方列表](#主题)中的内置主题。
 
 ## Zed
 
@@ -147,12 +147,12 @@ code --install-extension codesnap-local-0.1.0.vsix
 npm run install:zed
 ```
 
-这会在 `~/.local/bin` 中安装 `codesnap-local` 包装脚本，向 `~/.config/zed/tasks.json` 添加两个任务，并把快捷键写入 `~/.config/zed/keymap.json`。现有文件会先备份。已经占用相同按键的绑定不会被改动，重复安装只会替换 CodeSnap 任务。
+这会在 `~/.local/bin` 中安装 `localsnap` 包装脚本，向 `~/.config/zed/tasks.json` 添加两个任务，并把快捷键写入 `~/.config/zed/keymap.json`。现有文件会先备份。已经占用相同按键的绑定不会被改动，重复安装只会替换 LocalSnap 任务。
 
 | 快捷键 | 任务 |
 | --- | --- |
-| `Alt+C` | `CodeSnap: capture selection or file` |
-| `Alt+Shift+C` | `CodeSnap: capture whole file` |
+| `Alt+C` | `LocalSnap: capture selection or file` |
+| `Alt+Shift+C` | `LocalSnap: capture whole file` |
 
 如果任务没有立即出现，请重启 Zed。
 
@@ -160,13 +160,13 @@ npm run install:zed
 
 ## CLI
 
-包装脚本位于 `./bin/codesnap-local`。运行 `npm run install:zed` 后，它也会以 `codesnap-local` 链接到 `~/.local/bin`：
+包装脚本位于 `./bin/localsnap`。运行 `npm run install:zed` 后，它也会以 `localsnap` 链接到 `~/.local/bin`：
 
 ```sh
-codesnap-local --file src/main.rs --lines 10-40
-codesnap-local --stdin --lang python < script.py
-codesnap-local --text 'const x = 1' --lang js --theme dracula --out ./shot.png
-codesnap-local --zed --whole-file --no-clipboard --print-path
+localsnap --file src/main.rs --lines 10-40
+localsnap --stdin --lang python < script.py
+localsnap --text 'const x = 1' --lang js --theme dracula --out ./shot.png
+localsnap --zed --whole-file --no-clipboard --print-path
 ```
 
 ### 输入
@@ -187,7 +187,7 @@ codesnap-local --zed --whole-file --no-clipboard --print-path
 
 | 参数 | 说明 |
 | --- | --- |
-| `--out <path\|dir>` | PNG 路径，或用于自动命名文件的目录。默认：`~/.cache/codesnap-local` |
+| `--out <path\|dir>` | PNG 路径，或用于自动命名文件的目录。默认：`~/.cache/localsnap` |
 | `--no-clipboard` | 不把 PNG 复制到剪贴板 |
 | `--require-clipboard` | 剪贴板复制失败时以代码 `2` 退出 |
 | `--open` | 用默认图片查看器打开 PNG |
@@ -205,7 +205,7 @@ codesnap-local --zed --whole-file --no-clipboard --print-path
 
 ### 外观
 
-| CLI 参数 | `codesnapLocal.*` 设置 | 默认值 |
+| CLI 参数 | `localsnap.*` 设置 | 默认值 |
 | --- | --- | --- |
 | `--theme <id>` | `theme` | 编辑器主题，否则 GitHub Dark |
 | `--font-family <name>` | `fontFamily` | 编辑器字体，否则 JetBrains Mono |
@@ -241,15 +241,15 @@ codesnap-local --zed --whole-file --no-clipboard --print-path
 
 | 入口 | 默认位置 |
 | --- | --- |
-| VS Code | `<系统临时目录>/codesnap-local/`，除非设置了 `codesnapLocal.outputDirectory` |
-| Zed | `~/.cache/codesnap-local/`（遵循 `XDG_CACHE_HOME`） |
-| CLI | `~/.cache/codesnap-local/`，或 `--out` 指定的确切位置 |
+| VS Code | `<系统临时目录>/localsnap/`，除非设置了 `localsnap.outputDirectory` |
+| Zed | `~/.cache/localsnap/`（遵循 `XDG_CACHE_HOME`） |
+| CLI | `~/.cache/localsnap/`，或 `--out` 指定的确切位置 |
 
-文件名格式为 `codesnap-YYYYMMDD-HHMMSS.png`；重名时追加 `-2`、`-3` 等。
+文件名格式为 `localsnap-YYYYMMDD-HHMMSS.png`；重名时追加 `-2`、`-3` 等。
 
 ## 主题
 
-构建时会打包三十三个精选主题和六十四种语言语法。使用 `codesnap-local --list-themes` 和 `--list-languages` 查看确切 id。
+构建时会打包三十三个精选主题和六十四种语言语法。使用 `localsnap --list-themes` 和 `--list-languages` 查看确切 id。
 
 ![四个主题：Catppuccin Mocha、GitHub Dark、Tokyo Night 和 Gruvbox Light](assets/themes.png)
 
@@ -313,13 +313,13 @@ codesnap-local --zed --whole-file --no-clipboard --print-path
 在 `npm run build` 之后运行 `npm run install:zed`，然后重启 Zed。确认 `~/.config/zed/tasks.json` 中存在该任务。如果快捷键已在你的 keymap 中占用，安装器不会改动它，并会输出被跳过的按键。
 
 **主题或字体不对。**
-编辑器的主题和字体必须能在磁盘上找到。自定义主题会从编辑器设置和已安装的主题扩展中读取；否则 CodeSnap Local 会回退到 GitHub Dark 和 JetBrains Mono。传入 `--theme` 或 `--font-family` 强制指定。字体也必须已安装，resvg 才能渲染它。
+编辑器的主题和字体必须能在磁盘上找到。自定义主题会从编辑器设置和已安装的主题扩展中读取；否则 LocalSnap 会回退到 GitHub Dark 和 JetBrains Mono。传入 `--theme` 或 `--font-family` 强制指定。字体也必须已安装，resvg 才能渲染它。
 
 **我只想要文件路径。**
 加上 `--print-path`。再配合 `--quiet`，就不会输出其他内容：
 
 ```sh
-codesnap-local --file main.go --out shot.png --print-path --quiet
+localsnap --file main.go --out shot.png --print-path --quiet
 ```
 
 ## 哪些内容留在本地

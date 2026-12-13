@@ -29,7 +29,7 @@ const here = typeof __dirname !== 'undefined' ? __dirname : path.join(process.cw
 const fontDirectory = fs.existsSync(path.join(here, 'fonts'))
   ? path.join(here, 'fonts')
   : path.join(here, 'core', 'fonts')
-configure({ fontDir: process.env.CODESNAP_FONT_DIR || fontDirectory })
+configure({ fontDir: process.env.LOCALSNAP_FONT_DIR || fontDirectory })
 
 const VALUE_FLAGS = new Set([
   'file',
@@ -77,13 +77,13 @@ const BOOLEAN_FLAGS = new Set([
   'version',
 ])
 
-const HELP = `codesnap-local ${VERSION} — fully local code screenshots
+const HELP = `localsnap ${VERSION} — fully local code screenshots
 
 Usage:
-  codesnap-local --file <path> [--lines 10-30] [options]
-  codesnap-local --stdin --lang rust [options] < main.rs
-  codesnap-local --zed [options]          # for the Zed task
-  codesnap-local --text 'const x = 1' --lang js
+  localsnap --file <path> [--lines 10-30] [options]
+  localsnap --stdin --lang rust [options] < main.rs
+  localsnap --zed [options]          # for the Zed task
+  localsnap --text 'const x = 1' --lang js
 
 Input:
   --file <path>          Read code from a file
@@ -102,7 +102,7 @@ Editor settings:
   With --zed, Zed settings are used automatically.
 
 Output:
-  --out <path|dir>       Output PNG, or a directory (default: ~/.cache/codesnap-local)
+  --out <path|dir>       Output PNG, or a directory (default: ~/.cache/localsnap)
   --no-clipboard         Do not put the PNG on the clipboard
   --require-clipboard    Exit with code 2 if the clipboard copy fails
   --open                 Open the PNG in the default viewer
@@ -390,7 +390,7 @@ function resolveFile(opts) {
 
 function defaultOutputDirectory() {
   const base = process.env.XDG_CACHE_HOME || path.join(os.homedir(), '.cache')
-  return path.join(base, 'codesnap-local')
+  return path.join(base, 'localsnap')
 }
 
 function timestamp() {
@@ -400,7 +400,7 @@ function timestamp() {
 }
 
 function uniquePath(directory) {
-  const base = path.join(directory, `codesnap-${timestamp()}`)
+  const base = path.join(directory, `localsnap-${timestamp()}`)
   let candidate = `${base}.png`
   let counter = 2
   while (fs.existsSync(candidate)) {
@@ -561,13 +561,13 @@ async function main() {
 
   if (opts['require-clipboard'] && !clipboard.ok) {
     process.stderr.write(
-      'codesnap-local: the PNG was saved but could not be copied to the clipboard.\n',
+      'localsnap: the PNG was saved but could not be copied to the clipboard.\n',
     )
     process.exitCode = 2
   }
 }
 
 main().catch(error => {
-  process.stderr.write(`codesnap-local: ${error.message || error}\n`)
+  process.stderr.write(`localsnap: ${error.message || error}\n`)
   process.exitCode = 1
 })

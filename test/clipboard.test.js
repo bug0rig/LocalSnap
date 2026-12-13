@@ -32,7 +32,7 @@ function copy(pngPath, env) {
 }
 
 test('Wayland uses wl-copy when it is available', () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'codesnap-copy-'))
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'localsnap-copy-'))
   try {
     const helpers = path.join(directory, 'bin')
     fs.mkdirSync(helpers)
@@ -54,7 +54,7 @@ test('Wayland uses wl-copy when it is available', () => {
 })
 
 test('X11 fallback on Wayland reports that the copy may not be visible', () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'codesnap-copy-'))
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'localsnap-copy-'))
   try {
     const helpers = path.join(directory, 'bin')
     fs.mkdirSync(helpers)
@@ -76,7 +76,7 @@ test('X11 fallback on Wayland reports that the copy may not be visible', () => {
 })
 
 test('missing clipboard helpers produce a clear error', () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'codesnap-copy-'))
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'localsnap-copy-'))
   try {
     const png = path.join(directory, 'shot.png')
     fs.writeFileSync(png, 'fake png')

@@ -21,7 +21,16 @@ const candidates = [
   path.join(home, '.windsurf', 'extensions'),
 ]
 const extensionsDirectory = candidates.find(directory => fs.existsSync(directory)) || candidates[0]
-const target = path.join(extensionsDirectory, `local.codesnap-local-${version}`)
+const target = path.join(extensionsDirectory, `local.localsnap-${version}`)
+
+// Remove the pre-rename extension so it does not show up next to LocalSnap.
+if (fs.existsSync(extensionsDirectory)) {
+  for (const entry of fs.readdirSync(extensionsDirectory)) {
+    if (entry.startsWith('local.codesnap-local-')) {
+      fs.rmSync(path.join(extensionsDirectory, entry), { recursive: true, force: true })
+    }
+  }
+}
 
 fs.mkdirSync(extensionsDirectory, { recursive: true })
 fs.rmSync(target, { recursive: true, force: true })
@@ -32,8 +41,13 @@ for (const file of ['package.json', 'icon.png', 'README.md', 'LICENSE']) {
   if (fs.existsSync(from)) fs.copyFileSync(from, path.join(target, file))
 }
 const assets = path.join(root, 'assets')
-if (fs.existsSync(assets)) fs.cpSync(assets, path.join(target, 'assets'), { recursive: true })
+if (fs.existsSync(assets)) {
+  fs.cpSync(assets, path.join(target, 'assets'), {
+    recursive: true,
+    filter: file => path.basename(file) !== 'og.png',
+  })
+}
 fs.cpSync(path.join(source, 'dist'), path.join(target, 'dist'), { recursive: true })
 
-console.log(`Installed CodeSnap Local to:\n  ${target}\n`)
+console.log(`Installed LocalSnap to:\n  ${target}\n`)
 console.log('Restart the editor, or run "Developer: Reload Window" from the command palette.')

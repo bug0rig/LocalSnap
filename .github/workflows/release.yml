@@ -37,6 +37,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: >
-          gh release create "$GITHUB_REF_NAME" codesnap-local-*.vsix
-          --title "CodeSnap Local $GITHUB_REF_NAME"
+          gh release create "$GITHUB_REF_NAME" localsnap-*.vsix
+          --title "LocalSnap $GITHUB_REF_NAME"
           --generate-notes

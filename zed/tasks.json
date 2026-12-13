@@ -1,7 +1,7 @@
 [
   {
-    "label": "CodeSnap: capture selection or file",
-    "command": "codesnap-local",
+    "label": "LocalSnap: capture selection or file",
+    "command": "localsnap",
     "args": ["--zed", "--require-clipboard"],
     "reveal": "no_focus",
     "hide": "on_success",
@@ -11,8 +11,8 @@
     "show_command": false
   },
   {
-    "label": "CodeSnap: capture whole file",
-    "command": "codesnap-local",
+    "label": "LocalSnap: capture whole file",
+    "command": "localsnap",
     "args": ["--zed", "--whole-file", "--require-clipboard"],
     "reveal": "no_focus",
     "hide": "on_success",

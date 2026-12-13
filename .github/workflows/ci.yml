@@ -51,6 +51,6 @@ jobs:
       - run: npm run package:vscode
       - uses: actions/upload-artifact@v4
         with:
-          name: codesnap-local-vsix
-          path: codesnap-local-*.vsix
+          name: localsnap-vsix
+          path: localsnap-*.vsix
           retention-days: 14

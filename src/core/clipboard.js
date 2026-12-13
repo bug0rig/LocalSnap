@@ -108,7 +108,7 @@ async function copyMac(pngPath) {
 async function copyWindows(pngPath) {
   const scriptPath = path.join(
     os.tmpdir(),
-    `codesnap-clipboard-${process.pid}-${Date.now()}.ps1`,
+    `localsnap-clipboard-${process.pid}-${Date.now()}.ps1`,
   )
   const escaped = pngPath.replace(/'/g, "''")
   const script = [

@@ -1,7 +1,7 @@
 {
   "skip": "跳到正文",
   "meta": {
-    "title": "CodeSnap Local — 代码截图，永不离开你的电脑",
+    "title": "LocalSnap — 代码截图，永不离开你的电脑",
     "description": "为 VS Code、Zed 和 CLI 打造的代码截图工具。使用 Shiki 和 resvg 在本地完成渲染，不上传、不注册、无遥测。"
   },
   "nav": {
@@ -16,8 +16,8 @@
   "hero": {
     "eyebrow": "本地优先的代码截图",
     "title": "代码截图，永远不离开你的电脑。",
-    "lede": "CodeSnap Local 用你编辑器当前的主题和字体，把选中的代码变成 PNG。在 VS Code 或 Zed 中按一个快捷键，在 CLI 中运行一条命令。不上传、不注册、无遥测。",
-    "cta": "安装 CodeSnap Local",
+    "lede": "LocalSnap 用你编辑器当前的主题和字体，把选中的代码变成 PNG。在 VS Code 或 Zed 中按一个快捷键，在 CLI 中运行一条命令。不上传、不注册、无遥测。",
+    "cta": "安装 LocalSnap",
     "secondary": "在 GitHub 查看",
     "note": "Node 20+ · MIT · VS Code、Zed 和 CLI",
     "alt": "一段 Rust 代码渲染成的 PNG，使用 Catppuccin Mocha 主题，带窗口圆点、行号和柔和渐变背景。",
@@ -57,8 +57,8 @@
   "themes": {
     "label": "02 / 主题",
     "title": "三十三个主题，没有一个会联网。",
-    "lede": "深色和浅色都有：GitHub、Catppuccin、Gruvbox、Nord、Solarized 等等。如果你本地安装了编辑器主题，CodeSnap Local 也能读取它的配色。",
-    "alt": "四张 CodeSnap Local 截图：Catppuccin Mocha、GitHub Dark、Tokyo Night 和 Gruvbox Light。",
+    "lede": "深色和浅色都有：GitHub、Catppuccin、Gruvbox、Nord、Solarized 等等。如果你本地安装了编辑器主题，LocalSnap 也能读取它的配色。",
+    "alt": "四张 LocalSnap 截图：Catppuccin Mocha、GitHub Dark、Tokyo Night 和 Gruvbox Light。",
     "caption": "Catppuccin Mocha · GitHub Dark · Tokyo Night · Gruvbox Light",
     "stat_1": "内置主题",
     "stat_2": "内置语言",
@@ -89,7 +89,7 @@
       {
         "name": "CLI",
         "body": "截取文件、行范围、标准输入或命令行文本。路径会干净地输出，方便脚本使用。",
-        "code": "./bin/codesnap-local --file src/main.rs --lines 10-40"
+        "code": "./bin/localsnap --file src/main.rs --lines 10-40"
       }
     ],
     "note": "需要 Node 20 或更高版本。Wayland 下请安装 wl-clipboard，Zed 和其他原生应用才能从剪贴板读取图片。",
@@ -101,8 +101,8 @@
   "local": {
     "label": "04 / 本地优先",
     "title": "唯一的上传，是你自己动手的那次。",
-    "lede": "CodeSnap Local 先用 Shiki token 生成 SVG，再用 resvg 光栅化为 PNG。编辑器设置来自本地配置文件。没有浏览器引擎，也没有截图服务。",
-    "terminal_title": "zsh — codesnap-local",
+    "lede": "LocalSnap 先用 Shiki token 生成 SVG，再用 resvg 光栅化为 PNG。编辑器设置来自本地配置文件。没有浏览器引擎，也没有截图服务。",
+    "terminal_title": "zsh — localsnap",
     "points": [
       {
         "title": "随构建打包，不联网获取",

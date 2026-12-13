@@ -1,6 +1,6 @@
-# CodeSnap Local
+# LocalSnap
 
-![Результат CodeSnap Local: фрагмент кода на Rust на фоне Catppuccin Mocha](assets/hero.png)
+![Результат LocalSnap: фрагмент кода на Rust на фоне Catppuccin Mocha](assets/hero.png)
 
 [English](README.md) · **Русский** · [简体中文](README.zh-CN.md) · [Сайт](https://bug0rig.github.io/LocalSnap/)
 
@@ -16,9 +16,9 @@
 
 ---
 
-## Почему CodeSnap Local
+## Почему LocalSnap
 
-| | Облачные инструменты | CodeSnap Local |
+| | Облачные инструменты | LocalSnap |
 | --- | --- | --- |
 | Куда попадает код | Загружается на чужой сервер | Не покидает ваш диск |
 | Нужен аккаунт | Обычно да | Никогда |
@@ -60,7 +60,7 @@ npm run install:zed      # задачи и клавиши Zed + обёртка C
 Или сразу попробуйте CLI, ничего не устанавливая:
 
 ```sh
-./bin/codesnap-local --file src/core/render.js --lines 1-12 --out shot.png
+./bin/localsnap --file src/core/render.js --lines 1-12 --out shot.png
 ```
 
 ```
@@ -98,16 +98,16 @@ npm run install:vscode
 
 ```sh
 npm run package:vscode
-code --install-extension codesnap-local-0.1.0.vsix
+code --install-extension localsnap-0.1.0.vsix
 ```
 
 ### Команды
 
 | Команда | Что делает | Клавиши |
 | --- | --- | --- |
-| `CodeSnap Local: Capture Selection` | Захватывает выделение или весь файл, если ничего не выбрано | `Ctrl+Alt+C` / `Cmd+Alt+C` |
-| `CodeSnap Local: Capture Whole File` | Захватывает весь документ | — |
-| `CodeSnap Local: Open Last Preview` | Снова открывает предпросмотр последнего снимка | — |
+| `LocalSnap: Capture Selection` | Захватывает выделение или весь файл, если ничего не выбрано | `Ctrl+Alt+C` / `Cmd+Alt+C` |
+| `LocalSnap: Capture Whole File` | Захватывает весь документ | — |
+| `LocalSnap: Open Last Preview` | Снова открывает предпросмотр последнего снимка | — |
 
 Обе команды захвата также доступны в контекстном меню редактора.
 
@@ -119,27 +119,27 @@ code --install-extension codesnap-local-0.1.0.vsix
 
 | Настройка | По умолчанию | Описание |
 | --- | --- | --- |
-| `codesnapLocal.outputDirectory` | `""` | Куда сохранять PNG. Относительные пути считаются от рабочей папки; пустое значение — `<системный temp>/codesnap-local` |
-| `codesnapLocal.copyToClipboard` | `true` | Копировать каждый снимок в буфер обмена |
-| `codesnapLocal.openPreview` | `true` | Открывать предпросмотр после захвата |
+| `localsnap.outputDirectory` | `""` | Куда сохранять PNG. Относительные пути считаются от рабочей папки; пустое значение — `<системный temp>/localsnap` |
+| `localsnap.copyToClipboard` | `true` | Копировать каждый снимок в буфер обмена |
+| `localsnap.openPreview` | `true` | Открывать предпросмотр после захвата |
 
 Небольшой пример `settings.json`:
 
 ```json
 {
-  "codesnapLocal.theme": "catppuccin-mocha",
-  "codesnapLocal.background": "custom",
-  "codesnapLocal.backgroundColorFrom": "#1e1e2e",
-  "codesnapLocal.backgroundColorTo": "#11111b",
-  "codesnapLocal.watermark": "@yourhandle"
+  "localsnap.theme": "catppuccin-mocha",
+  "localsnap.background": "custom",
+  "localsnap.backgroundColorFrom": "#1e1e2e",
+  "localsnap.backgroundColorTo": "#11111b",
+  "localsnap.watermark": "@yourhandle"
 }
 ```
 
 ### Наследование настроек редактора
 
-По умолчанию CodeSnap Local читает `workbench.colorTheme`, `editor.fontFamily`, `editor.fontSize`, `editor.lineHeight` и `editor.tabSize` из VS Code и использует их для снимков. Только явно заданные настройки `codesnapLocal.*` переопределяют редактор. Остальные продолжают следовать за редактором, в том числе при смене темы.
+По умолчанию LocalSnap читает `workbench.colorTheme`, `editor.fontFamily`, `editor.fontSize`, `editor.lineHeight` и `editor.tabSize` из VS Code и использует их для снимков. Только явно заданные настройки `localsnap.*` переопределяют редактор. Остальные продолжают следовать за редактором, в том числе при смене темы.
 
-Если выбранная тема не найдена среди установленных расширений, используется встроенная GitHub Dark. Вы всегда можете указать `codesnapLocal.theme` из [списка ниже](#темы).
+Если выбранная тема не найдена среди установленных расширений, используется встроенная GitHub Dark. Вы всегда можете указать `localsnap.theme` из [списка ниже](#темы).
 
 ## Zed
 
@@ -147,12 +147,12 @@ code --install-extension codesnap-local-0.1.0.vsix
 npm run install:zed
 ```
 
-Скрипт кладёт обёртку `codesnap-local` в `~/.local/bin`, добавляет две задачи в `~/.config/zed/tasks.json` и привязки клавиш в `~/.config/zed/keymap.json`. Существующие файлы сначала сохраняются в резервную копию. Уже занятые привязки не трогаются, а повторная установка заменяет только задачи CodeSnap.
+Скрипт кладёт обёртку `localsnap` в `~/.local/bin`, добавляет две задачи в `~/.config/zed/tasks.json` и привязки клавиш в `~/.config/zed/keymap.json`. Существующие файлы сначала сохраняются в резервную копию. Уже занятые привязки не трогаются, а повторная установка заменяет только задачи LocalSnap.
 
 | Клавиши | Задача |
 | --- | --- |
-| `Alt+C` | `CodeSnap: capture selection or file` |
-| `Alt+Shift+C` | `CodeSnap: capture whole file` |
+| `Alt+C` | `LocalSnap: capture selection or file` |
+| `Alt+Shift+C` | `LocalSnap: capture whole file` |
 
 Если задачи не появились сразу, перезапустите Zed.
 
@@ -160,13 +160,13 @@ npm run install:zed
 
 ## CLI
 
-Обёртка лежит в `./bin/codesnap-local`. После `npm run install:zed` она также доступна как `codesnap-local` в `~/.local/bin`:
+Обёртка лежит в `./bin/localsnap`. После `npm run install:zed` она также доступна как `localsnap` в `~/.local/bin`:
 
 ```sh
-codesnap-local --file src/main.rs --lines 10-40
-codesnap-local --stdin --lang python < script.py
-codesnap-local --text 'const x = 1' --lang js --theme dracula --out ./shot.png
-codesnap-local --zed --whole-file --no-clipboard --print-path
+localsnap --file src/main.rs --lines 10-40
+localsnap --stdin --lang python < script.py
+localsnap --text 'const x = 1' --lang js --theme dracula --out ./shot.png
+localsnap --zed --whole-file --no-clipboard --print-path
 ```
 
 ### Ввод
@@ -187,7 +187,7 @@ codesnap-local --zed --whole-file --no-clipboard --print-path
 
 | Флаг | Описание |
 | --- | --- |
-| `--out <path\|dir>` | Путь PNG или каталог для файла с автоматическим именем. По умолчанию: `~/.cache/codesnap-local` |
+| `--out <path\|dir>` | Путь PNG или каталог для файла с автоматическим именем. По умолчанию: `~/.cache/localsnap` |
 | `--no-clipboard` | Не копировать PNG в буфер обмена |
 | `--require-clipboard` | Завершиться с кодом `2`, если копирование не удалось |
 | `--open` | Открыть PNG в программе просмотра по умолчанию |
@@ -205,7 +205,7 @@ codesnap-local --zed --whole-file --no-clipboard --print-path
 
 ### Внешний вид
 
-| Флаг CLI | Настройка `codesnapLocal.*` | По умолчанию |
+| Флаг CLI | Настройка `localsnap.*` | По умолчанию |
 | --- | --- | --- |
 | `--theme <id>` | `theme` | Тема редактора, иначе GitHub Dark |
 | `--font-family <name>` | `fontFamily` | Шрифт редактора, иначе JetBrains Mono |
@@ -241,15 +241,15 @@ codesnap-local --zed --whole-file --no-clipboard --print-path
 
 | Интерфейс | Расположение по умолчанию |
 | --- | --- |
-| VS Code | `<системный temp>/codesnap-local/`, если не задан `codesnapLocal.outputDirectory` |
-| Zed | `~/.cache/codesnap-local/` (учитывает `XDG_CACHE_HOME`) |
-| CLI | `~/.cache/codesnap-local/` или ровно то, что указано в `--out` |
+| VS Code | `<системный temp>/localsnap/`, если не задан `localsnap.outputDirectory` |
+| Zed | `~/.cache/localsnap/` (учитывает `XDG_CACHE_HOME`) |
+| CLI | `~/.cache/localsnap/` или ровно то, что указано в `--out` |
 
-Файлы называются `codesnap-YYYYMMDD-HHMMSS.png`; при совпадении добавляется `-2`, `-3` и так далее.
+Файлы называются `localsnap-YYYYMMDD-HHMMSS.png`; при совпадении добавляется `-2`, `-3` и так далее.
 
 ## Темы
 
-Тридцать три отобранные темы и шестьдесят четыре грамматики входят в сборку. Точные идентификаторы — в `codesnap-local --list-themes` и `--list-languages`.
+Тридцать три отобранные темы и шестьдесят четыре грамматики входят в сборку. Точные идентификаторы — в `localsnap --list-themes` и `--list-languages`.
 
 ![Четыре темы: Catppuccin Mocha, GitHub Dark, Tokyo Night и Gruvbox Light](assets/themes.png)
 
@@ -313,13 +313,13 @@ codesnap-local --zed --whole-file --no-clipboard --print-path
 Запустите `npm run install:zed` после `npm run build`, затем перезапустите Zed. Проверьте, что задача есть в `~/.config/zed/tasks.json`. Если привязка уже занята в вашем keymap, установщик её не трогает и печатает пропущенные клавиши.
 
 **Используется не та тема или шрифт.**
-Тема и шрифт редактора должны находиться на диске. Пользовательские темы читаются из настроек редактора и установленных расширений тем; иначе CodeSnap Local откатывается к GitHub Dark и JetBrains Mono. Передайте `--theme` или `--font-family`, чтобы задать выбор явно. Шрифт также должен быть установлен, чтобы resvg смог его отрендерить.
+Тема и шрифт редактора должны находиться на диске. Пользовательские темы читаются из настроек редактора и установленных расширений тем; иначе LocalSnap откатывается к GitHub Dark и JetBrains Mono. Передайте `--theme` или `--font-family`, чтобы задать выбор явно. Шрифт также должен быть установлен, чтобы resvg смог его отрендерить.
 
 **Нужен только путь к файлу.**
 Добавьте `--print-path`. Вместе с `--quiet` не будет печататься ничего лишнего:
 
 ```sh
-codesnap-local --file main.go --out shot.png --print-path --quiet
+localsnap --file main.go --out shot.png --print-path --quiet
 ```
 
 ## Что остаётся локальным

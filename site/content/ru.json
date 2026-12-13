@@ -1,7 +1,7 @@
 {
   "skip": "Перейти к содержимому",
   "meta": {
-    "title": "CodeSnap Local — скриншоты кода, которые не покидают вашу машину",
+    "title": "LocalSnap — скриншоты кода, которые не покидают вашу машину",
     "description": "Красивые скриншоты кода для VS Code, Zed и CLI. Рендеринг полностью локальный, на Shiki и resvg. Без загрузок, аккаунтов и телеметрии."
   },
   "nav": {
@@ -16,8 +16,8 @@
   "hero": {
     "eyebrow": "Скриншоты кода без облака",
     "title": "Скриншоты кода, которые не покидают вашу машину.",
-    "lede": "CodeSnap Local превращает выделенный фрагмент в PNG с темой и шрифтом вашего редактора. Одно нажатие в VS Code или Zed, одна команда в CLI. Без загрузок, аккаунтов и телеметрии.",
-    "cta": "Установить CodeSnap Local",
+    "lede": "LocalSnap превращает выделенный фрагмент в PNG с темой и шрифтом вашего редактора. Одно нажатие в VS Code или Zed, одна команда в CLI. Без загрузок, аккаунтов и телеметрии.",
+    "cta": "Установить LocalSnap",
     "secondary": "Смотреть на GitHub",
     "note": "Node 20+ · MIT · VS Code, Zed и CLI",
     "alt": "Фрагмент кода на Rust, отрендеренный в PNG с темой Catppuccin Mocha, точками окна, номерами строк и мягким градиентным фоном.",
@@ -57,8 +57,8 @@
   "themes": {
     "label": "02 / Темы",
     "title": "Тридцать три темы. Ни одна не звонит домой.",
-    "lede": "Тёмные и светлые: от GitHub и Catppuccin до Gruvbox, Nord и Solarized. Если тема вашего редактора установлена локально, CodeSnap Local прочитает и её цвета.",
-    "alt": "Четыре скриншота CodeSnap Local: Catppuccin Mocha, GitHub Dark, Tokyo Night и Gruvbox Light.",
+    "lede": "Тёмные и светлые: от GitHub и Catppuccin до Gruvbox, Nord и Solarized. Если тема вашего редактора установлена локально, LocalSnap прочитает и её цвета.",
+    "alt": "Четыре скриншота LocalSnap: Catppuccin Mocha, GitHub Dark, Tokyo Night и Gruvbox Light.",
     "caption": "Catppuccin Mocha · GitHub Dark · Tokyo Night · Gruvbox Light",
     "stat_1": "тем в комплекте",
     "stat_2": "языков в комплекте",
@@ -89,7 +89,7 @@
       {
         "name": "CLI",
         "body": "Захватывает файл, диапазон строк, stdin или текст из аргумента. Пути удобно печатать для скриптов.",
-        "code": "./bin/codesnap-local --file src/main.rs --lines 10-40"
+        "code": "./bin/localsnap --file src/main.rs --lines 10-40"
       }
     ],
     "note": "Нужен Node 20 или новее. В Wayland установите wl-clipboard, чтобы Zed и нативные приложения видели изображение в буфере обмена.",
@@ -101,8 +101,8 @@
   "local": {
     "label": "04 / Локальность по умолчанию",
     "title": "Единственная загрузка — та, которую вы делаете сами.",
-    "lede": "CodeSnap Local строит SVG с токенами Shiki, затем растеризует его через resvg. Настройки редактора берутся из локальных файлов. Ни браузерного движка, ни сервиса скриншотов.",
-    "terminal_title": "zsh — codesnap-local",
+    "lede": "LocalSnap строит SVG с токенами Shiki, затем растеризует его через resvg. Настройки редактора берутся из локальных файлов. Ни браузерного движка, ни сервиса скриншотов.",
+    "terminal_title": "zsh — localsnap",
     "points": [
       {
         "title": "В комплекте, а не по сети",

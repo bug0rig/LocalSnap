@@ -21,11 +21,11 @@ let previewState = null
 let lastCapture = null
 
 function readSettings() {
-  const config = vscode.workspace.getConfiguration('codesnapLocal')
+  const config = vscode.workspace.getConfiguration('localsnap')
   const detected = readVscodeEditorSettings({
     get: (key, fallback) => vscode.workspace.getConfiguration().get(key, fallback),
   }) || {}
-  // Codesnap settings win; untouched ones inherit the editor's own look.
+  // LocalSnap settings win; untouched ones inherit the editor's own look.
   const setting = (key, fallback) => {
     const inspected = config.inspect(key)
     const configured =
@@ -97,7 +97,7 @@ function timestamp() {
 
 function outputDirectory(settings) {
   const raw = String(settings.outputDirectory || '').trim()
-  if (!raw) return path.join(os.tmpdir(), 'codesnap-local')
+  if (!raw) return path.join(os.tmpdir(), 'localsnap')
   let value = raw.replace(/^~(?=$|\/)/, os.homedir())
   if (!path.isAbsolute(value)) {
     const folder = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath || os.homedir()
@@ -109,7 +109,7 @@ function outputDirectory(settings) {
 function nextFilePath(settings) {
   const directory = outputDirectory(settings)
   fs.mkdirSync(directory, { recursive: true })
-  const base = path.join(directory, `codesnap-${timestamp()}`)
+  const base = path.join(directory, `localsnap-${timestamp()}`)
   let candidate = `${base}.png`
   let counter = 2
   while (fs.existsSync(candidate)) {
@@ -186,8 +186,8 @@ function showPreview(state) {
   previewState = state
   if (!previewPanel) {
     previewPanel = vscode.window.createWebviewPanel(
-      'codesnapLocal.preview',
-      'CodeSnap Local',
+      'localsnap.preview',
+      'LocalSnap',
       vscode.ViewColumn.Beside,
       {
         enableScripts: true,
@@ -211,7 +211,7 @@ function showPreview(state) {
       extensionContext.subscriptions,
     )
   }
-  previewPanel.title = `CodeSnap Local \u2014 ${state.title}`
+  previewPanel.title = `LocalSnap \u2014 ${state.title}`
   previewPanel.webview.html = buildPreviewHtml({
     dataUri: toDataUri(state.png),
     title: state.title,
@@ -291,7 +291,7 @@ async function onPreviewMessage(message) {
 async function capture(wholeFile) {
   const editor = vscode.window.activeTextEditor
   if (!editor) {
-    vscode.window.showErrorMessage('CodeSnap Local: open a file first.')
+    vscode.window.showErrorMessage('LocalSnap: open a file first.')
     return
   }
   const document = editor.document
@@ -304,7 +304,7 @@ async function capture(wholeFile) {
   const range = useSelection ? new vscode.Range(selection.start, selection.end) : documentRange
   const code = document.getText(range)
   if (code.trim() === '') {
-    vscode.window.showInformationMessage('CodeSnap Local: nothing to capture.')
+    vscode.window.showInformationMessage('LocalSnap: nothing to capture.')
     return
   }
 
@@ -346,24 +346,24 @@ async function capture(wholeFile) {
   const bits = [`${state.width}\u00d7${state.height}px`]
   if (state.clipboard?.ok) bits.push(state.clipboard.error ? 'copied (X11 only)' : 'copied')
   else bits.push(`saved to ${path.basename(state.filePath)}`)
-  vscode.window.setStatusBarMessage(`CodeSnap Local: ${bits.join(' \u00b7 ')}`, 5000)
+  vscode.window.setStatusBarMessage(`LocalSnap: ${bits.join(' \u00b7 ')}`, 5000)
 
   if (state.settings.copyToClipboard && state.clipboard && !state.clipboard.ok) {
     const action = await vscode.window.showWarningMessage(
-      `CodeSnap Local saved the image, but could not copy it: ${state.clipboard.error}`,
+      `LocalSnap saved the image, but could not copy it: ${state.clipboard.error}`,
       'Show File',
     )
     if (action === 'Show File') {
       await vscode.commands.executeCommand('revealFileInOS', vscode.Uri.file(state.filePath))
     }
   } else if (state.clipboard?.ok && state.clipboard.error) {
-    vscode.window.showWarningMessage(`CodeSnap Local: ${state.clipboard.error}`)
+    vscode.window.showWarningMessage(`LocalSnap: ${state.clipboard.error}`)
   }
 }
 
 function openPreview() {
   if (previewState) showPreview(previewState)
-  else vscode.window.showInformationMessage('CodeSnap Local: capture something first.')
+  else vscode.window.showInformationMessage('LocalSnap: capture something first.')
 }
 
 function guard(fn) {
@@ -374,7 +374,7 @@ function guard(fn) {
       const text = error && error.stack ? error.stack : String(error)
       if (outputChannel) outputChannel.appendLine(text)
       vscode.window.showErrorMessage(
-        `CodeSnap Local: ${error && error.message ? error.message : error}`,
+        `LocalSnap: ${error && error.message ? error.message : error}`,
       )
     }
   }
@@ -382,12 +382,12 @@ function guard(fn) {
 
 export function activate(context) {
   extensionContext = context
-  outputChannel = vscode.window.createOutputChannel('CodeSnap Local')
+  outputChannel = vscode.window.createOutputChannel('LocalSnap')
   context.subscriptions.push(outputChannel)
   context.subscriptions.push(
-    vscode.commands.registerCommand('codesnapLocal.capture', guard(() => capture(false))),
-    vscode.commands.registerCommand('codesnapLocal.captureFile', guard(() => capture(true))),
-    vscode.commands.registerCommand('codesnapLocal.openPreview', guard(openPreview)),
+    vscode.commands.registerCommand('localsnap.capture', guard(() => capture(false))),
+    vscode.commands.registerCommand('localsnap.captureFile', guard(() => capture(true))),
+    vscode.commands.registerCommand('localsnap.openPreview', guard(openPreview)),
   )
 }
 

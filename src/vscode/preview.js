@@ -68,7 +68,7 @@ export function buildPreviewHtml({
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}';">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CodeSnap Local</title>
+<title>LocalSnap</title>
 <style nonce="${nonce}">
   :root {
     --bg: var(--vscode-editor-background, #1e1e1e);

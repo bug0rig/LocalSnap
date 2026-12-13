@@ -4,11 +4,11 @@
     "bindings": {
       "alt-c": [
         "task::Spawn",
-        { "task_name": "CodeSnap: capture selection or file" }
+        { "task_name": "LocalSnap: capture selection or file" }
       ],
       "alt-shift-c": [
         "task::Spawn",
-        { "task_name": "CodeSnap: capture whole file" }
+        { "task_name": "LocalSnap: capture whole file" }
       ]
     }
   }

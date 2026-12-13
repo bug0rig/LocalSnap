@@ -26,13 +26,13 @@ function isPng(file) {
 
 test('CLI prints version, help and catalogues', () => {
   assert.equal(run(['--version']).stdout, '0.1.0\n')
-  assert.match(run(['--help']).stdout, /Usage:\s+codesnap-local/)
+  assert.match(run(['--help']).stdout, /Usage:\s+localsnap/)
   assert.match(run(['--list-themes']).stdout, /github-dark/)
   assert.match(run(['--list-languages']).stdout, /javascript/)
 })
 
 test('CLI renders inline text to an explicit PNG path', () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'codesnap-cli-'))
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'localsnap-cli-'))
   try {
     const output = path.join(directory, 'shot.png')
     const result = run([
@@ -53,7 +53,7 @@ test('CLI renders inline text to an explicit PNG path', () => {
 })
 
 test('CLI renders a line range from a file', () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'codesnap-cli-'))
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'localsnap-cli-'))
   try {
     const source = path.join(directory, 'sample.rs')
     fs.writeFileSync(source, 'fn one() {}\nfn two() {}\nfn three() {}\n')
@@ -73,7 +73,7 @@ test('CLI renders a line range from a file', () => {
 })
 
 test('CLI supports Zed environment variables', () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'codesnap-cli-'))
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'localsnap-cli-'))
   try {
     const source = path.join(directory, 'main.py')
     fs.writeFileSync(source, 'a = 1\nb = 2\nc = 3\n')
@@ -101,7 +101,7 @@ test('CLI supports Zed environment variables', () => {
 })
 
 test('CLI creates unique names when --out points to a directory', () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'codesnap-cli-'))
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'localsnap-cli-'))
   try {
     for (let index = 0; index < 2; index += 1) {
       const result = run([
@@ -122,17 +122,17 @@ test('CLI creates unique names when --out points to a directory', () => {
 })
 
 test('the wrapper resolves symlinks before locating the bundle', () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'codesnap-wrapper-'))
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'localsnap-wrapper-'))
   try {
     const packageRoot = path.join(directory, 'package')
     const bin = path.join(packageRoot, 'bin')
     const dist = path.join(packageRoot, 'dist')
     fs.mkdirSync(bin, { recursive: true })
     fs.mkdirSync(dist, { recursive: true })
-    const wrapper = path.join(bin, 'codesnap-local')
-    fs.copyFileSync(path.join(root, 'bin', 'codesnap-local'), wrapper)
+    const wrapper = path.join(bin, 'localsnap')
+    fs.copyFileSync(path.join(root, 'bin', 'localsnap'), wrapper)
     fs.chmodSync(wrapper, 0o755)
-    fs.writeFileSync(path.join(dist, 'codesnap.cjs'), 'process.stdout.write("resolved\\n")\n')
+    fs.writeFileSync(path.join(dist, 'localsnap.cjs'), 'process.stdout.write("resolved\\n")\n')
 
     const link = path.join(directory, 'installed-link')
     fs.symlinkSync(wrapper, link)

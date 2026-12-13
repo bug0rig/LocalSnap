@@ -1,7 +1,7 @@
 {
   "skip": "Skip to content",
   "meta": {
-    "title": "CodeSnap Local — code screenshots that never leave your machine",
+    "title": "LocalSnap — code screenshots that never leave your machine",
     "description": "Beautiful code screenshots for VS Code, Zed and the CLI. Rendered locally with Shiki and resvg. No uploads, accounts or telemetry."
   },
   "nav": {
@@ -16,8 +16,8 @@
   "hero": {
     "eyebrow": "Local-first code screenshots",
     "title": "Code screenshots that never leave your machine.",
-    "lede": "CodeSnap Local turns a selection into a PNG with your editor's theme and font. One keystroke in VS Code or Zed, one command in the CLI. No uploads, accounts or telemetry.",
-    "cta": "Install CodeSnap Local",
+    "lede": "LocalSnap turns a selection into a PNG with your editor's theme and font. One keystroke in VS Code or Zed, one command in the CLI. No uploads, accounts or telemetry.",
+    "cta": "Install LocalSnap",
     "secondary": "View on GitHub",
     "note": "Node 20+ · MIT · VS Code, Zed and the CLI",
     "alt": "A Rust code snippet rendered as a PNG with the Catppuccin Mocha theme, traffic-light dots, line numbers and a soft gradient background.",
@@ -57,8 +57,8 @@
   "themes": {
     "label": "02 / Themes",
     "title": "Thirty-three themes. None of them phone home.",
-    "lede": "Dark and light, from GitHub and Catppuccin to Gruvbox, Nord and Solarized. If your editor theme is installed locally, CodeSnap Local can read its colours too.",
-    "alt": "Four CodeSnap Local captures side by side: Catppuccin Mocha, GitHub Dark, Tokyo Night and Gruvbox Light.",
+    "lede": "Dark and light, from GitHub and Catppuccin to Gruvbox, Nord and Solarized. If your editor theme is installed locally, LocalSnap can read its colours too.",
+    "alt": "Four LocalSnap captures side by side: Catppuccin Mocha, GitHub Dark, Tokyo Night and Gruvbox Light.",
     "caption": "Catppuccin Mocha · GitHub Dark · Tokyo Night · Gruvbox Light",
     "stat_1": "bundled themes",
     "stat_2": "bundled languages",
@@ -89,7 +89,7 @@
       {
         "name": "CLI",
         "body": "Capture a file, a line range, stdin or inline text. Paths print cleanly for scripts.",
-        "code": "./bin/codesnap-local --file src/main.rs --lines 10-40"
+        "code": "./bin/localsnap --file src/main.rs --lines 10-40"
       }
     ],
     "note": "Node 20 or newer. On Wayland, install wl-clipboard so Zed and native apps can read the image from the clipboard.",
@@ -101,8 +101,8 @@
   "local": {
     "label": "04 / Local by design",
     "title": "The only upload is the one you make yourself.",
-    "lede": "CodeSnap Local renders SVG with Shiki tokens, then rasterises it with resvg. Editor settings come from local config files. There is no browser engine and no screenshot service.",
-    "terminal_title": "zsh — codesnap-local",
+    "lede": "LocalSnap renders SVG with Shiki tokens, then rasterises it with resvg. Editor settings come from local config files. There is no browser engine and no screenshot service.",
+    "terminal_title": "zsh — localsnap",
     "points": [
       {
         "title": "Bundled, not fetched",

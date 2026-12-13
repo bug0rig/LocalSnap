@@ -9,7 +9,7 @@ import {
 } from '../src/core/editor.js'
 
 function tempSettings(variables) {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'codesnap-editor-'))
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'localsnap-editor-'))
   const previous = {}
   for (const [key, value] of Object.entries(variables)) {
     previous[key] = process.env[key]
@@ -28,7 +28,7 @@ function tempSettings(variables) {
 }
 
 test('reads the Zed theme, font and spacing settings', () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'codesnap-zed-'))
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'localsnap-zed-'))
   const env = tempSettings({
     XDG_CONFIG_HOME: path.join(directory, 'config'),
     XDG_DATA_HOME: path.join(directory, 'data'),
@@ -93,7 +93,7 @@ test('reads the Zed theme, font and spacing settings', () => {
 })
 
 test('reads VS Code settings from the API-style getter', () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'codesnap-vscode-'))
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'localsnap-vscode-'))
   try {
     const extension = path.join(directory, 'extensions', 'test-theme')
     fs.mkdirSync(path.join(extension, 'themes'), { recursive: true })
@@ -154,7 +154,7 @@ test('reads VS Code settings from the API-style getter', () => {
 })
 
 test('reads VS Code settings.json from disk', () => {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'codesnap-vscode-'))
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'localsnap-vscode-'))
   const env = tempSettings({ XDG_CONFIG_HOME: path.join(directory, 'config') })
   try {
     const user = path.join(directory, 'config', 'Code', 'User')

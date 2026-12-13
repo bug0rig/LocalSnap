@@ -1,6 +1,6 @@
 {
-  "name": "codesnap-local",
-  "displayName": "CodeSnap Local",
+  "name": "localsnap",
+  "displayName": "LocalSnap",
   "description": "Beautiful code screenshots, rendered entirely on your machine. No upload, no telemetry.",
   "version": "0.1.0",
   "publisher": "local",
@@ -22,7 +22,7 @@
     "screenshot",
     "code",
     "snippet",
-    "codesnap",
+    "localsnap",
     "offline",
     "local"
   ],
@@ -31,53 +31,53 @@
   ],
   "main": "./dist/extension.js",
   "activationEvents": [
-    "onCommand:codesnapLocal.capture",
-    "onCommand:codesnapLocal.captureFile",
-    "onCommand:codesnapLocal.openPreview"
+    "onCommand:localsnap.capture",
+    "onCommand:localsnap.captureFile",
+    "onCommand:localsnap.openPreview"
   ],
   "contributes": {
     "commands": [
       {
-        "command": "codesnapLocal.capture",
+        "command": "localsnap.capture",
         "title": "Capture Selection",
-        "category": "CodeSnap Local"
+        "category": "LocalSnap"
       },
       {
-        "command": "codesnapLocal.captureFile",
+        "command": "localsnap.captureFile",
         "title": "Capture Whole File",
-        "category": "CodeSnap Local"
+        "category": "LocalSnap"
       },
       {
-        "command": "codesnapLocal.openPreview",
+        "command": "localsnap.openPreview",
         "title": "Open Last Preview",
-        "category": "CodeSnap Local"
+        "category": "LocalSnap"
       }
     ],
     "menus": {
       "editor/context": [
         {
-          "command": "codesnapLocal.capture",
+          "command": "localsnap.capture",
           "when": "editorHasSelection",
           "group": "9_cutcopypaste@100"
         },
         {
-          "command": "codesnapLocal.captureFile",
+          "command": "localsnap.captureFile",
           "group": "9_cutcopypaste@101"
         }
       ]
     },
     "keybindings": [
       {
-        "command": "codesnapLocal.capture",
+        "command": "localsnap.capture",
         "key": "ctrl+alt+c",
         "mac": "cmd+alt+c",
         "when": "editorTextFocus"
       }
     ],
     "configuration": {
-      "title": "CodeSnap Local",
+      "title": "LocalSnap",
       "properties": {
-        "codesnapLocal.theme": {
+        "localsnap.theme": {
           "type": "string",
           "default": "github-dark",
           "enum": [
@@ -117,93 +117,93 @@
           ],
           "description": "Syntax highlighting theme. Leave untouched to use the editor's current theme."
         },
-        "codesnapLocal.fontFamily": {
+        "localsnap.fontFamily": {
           "type": "string",
           "default": "",
           "description": "Font family for the screenshot. Empty uses editor.fontFamily (falls back to JetBrains Mono)."
         },
-        "codesnapLocal.scale": {
+        "localsnap.scale": {
           "type": "number",
           "default": 2,
           "minimum": 1,
           "maximum": 4,
           "description": "Pixel density of the PNG (2 = retina)."
         },
-        "codesnapLocal.fontSize": {
+        "localsnap.fontSize": {
           "type": "number",
           "default": 15,
           "minimum": 8,
           "maximum": 48,
           "description": "Code font size in CSS pixels. Leave untouched to use editor.fontSize."
         },
-        "codesnapLocal.lineHeight": {
+        "localsnap.lineHeight": {
           "type": "number",
           "default": 1.55,
           "minimum": 1.2,
           "maximum": 2.6,
           "description": "Line height multiplier. Leave untouched to use editor.lineHeight."
         },
-        "codesnapLocal.padding": {
+        "localsnap.padding": {
           "type": "number",
           "default": 48,
           "minimum": 0,
           "maximum": 240,
           "description": "Space around the window."
         },
-        "codesnapLocal.codePadding": {
+        "localsnap.codePadding": {
           "type": "number",
           "default": 26,
           "minimum": 0,
           "maximum": 160,
           "description": "Space inside the window."
         },
-        "codesnapLocal.radius": {
+        "localsnap.radius": {
           "type": "number",
           "default": 12,
           "minimum": 0,
           "maximum": 48,
           "description": "Window corner radius."
         },
-        "codesnapLocal.wrap": {
+        "localsnap.wrap": {
           "type": "number",
           "default": 0,
           "minimum": 0,
           "maximum": 500,
           "description": "Wrap lines at this many columns. 0 disables wrapping."
         },
-        "codesnapLocal.tabSize": {
+        "localsnap.tabSize": {
           "type": "number",
           "default": 4,
           "minimum": 1,
           "maximum": 12,
           "description": "Tab width. Leave untouched to use editor.tabSize."
         },
-        "codesnapLocal.showWindow": {
+        "localsnap.showWindow": {
           "type": "boolean",
           "default": true,
           "description": "Draw the window frame."
         },
-        "codesnapLocal.showTitle": {
+        "localsnap.showTitle": {
           "type": "boolean",
           "default": true,
           "description": "Show the file name in the title bar."
         },
-        "codesnapLocal.showTrafficLights": {
+        "localsnap.showTrafficLights": {
           "type": "boolean",
           "default": true,
           "description": "Show the macOS-style window dots."
         },
-        "codesnapLocal.showLineNumbers": {
+        "localsnap.showLineNumbers": {
           "type": "boolean",
           "default": true,
           "description": "Show line numbers."
         },
-        "codesnapLocal.showShadow": {
+        "localsnap.showShadow": {
           "type": "boolean",
           "default": true,
           "description": "Draw a soft drop shadow."
         },
-        "codesnapLocal.background": {
+        "localsnap.background": {
           "type": "string",
           "default": "auto",
           "enum": [
@@ -218,39 +218,39 @@
           ],
           "description": "Backdrop style."
         },
-        "codesnapLocal.backgroundColorFrom": {
+        "localsnap.backgroundColorFrom": {
           "type": "string",
           "default": "",
           "description": "Custom gradient start colour (e.g. #1a1b26). Only used when background is 'custom'."
         },
-        "codesnapLocal.backgroundColorTo": {
+        "localsnap.backgroundColorTo": {
           "type": "string",
           "default": "",
           "description": "Custom gradient end colour. Only used when background is 'custom'."
         },
-        "codesnapLocal.backgroundAngle": {
+        "localsnap.backgroundAngle": {
           "type": "number",
           "default": 135,
           "minimum": 0,
           "maximum": 360,
           "description": "Gradient angle in degrees (CSS convention)."
         },
-        "codesnapLocal.watermark": {
+        "localsnap.watermark": {
           "type": "string",
           "default": "",
           "description": "Optional small text in the bottom-right corner."
         },
-        "codesnapLocal.outputDirectory": {
+        "localsnap.outputDirectory": {
           "type": "string",
           "default": "",
           "description": "Where to save PNGs. Relative paths resolve against the workspace. Empty uses the system temp folder."
         },
-        "codesnapLocal.copyToClipboard": {
+        "localsnap.copyToClipboard": {
           "type": "boolean",
           "default": true,
           "description": "Copy the PNG to the clipboard after capturing."
         },
-        "codesnapLocal.openPreview": {
+        "localsnap.openPreview": {
           "type": "boolean",
           "default": true,
           "description": "Open the preview panel after capturing."

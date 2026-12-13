@@ -47,11 +47,11 @@ if (missing.length) {
   process.exit(1)
 }
 
-const work = fs.mkdtempSync(path.join(os.tmpdir(), 'codesnap-wl-clipboard-'))
+const work = fs.mkdtempSync(path.join(os.tmpdir(), 'localsnap-wl-clipboard-'))
 try {
   console.log('Downloading wl-clipboard source…')
   const response = await fetch(SOURCE, {
-    headers: { 'user-agent': 'codesnap-local' },
+    headers: { 'user-agent': 'localsnap' },
     signal: AbortSignal.timeout(30000),
   })
   if (!response.ok) throw new Error(`download failed with HTTP ${response.status}`)

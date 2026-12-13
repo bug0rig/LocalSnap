@@ -39,7 +39,7 @@ if (!fs.existsSync(vsce)) {
   process.exit(1)
 }
 
-const output = path.join(root, `codesnap-local-${version}.vsix`)
+const output = path.join(root, `localsnap-${version}.vsix`)
 fs.rmSync(output, { force: true })
 const result = spawnSync(
   vsce,

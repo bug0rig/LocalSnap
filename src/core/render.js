@@ -52,7 +52,7 @@ export const DEFAULT_OPTIONS = Object.freeze({
   watermark: null,
 })
 
-let fontDirectory = process.env.CODESNAP_FONT_DIR || null
+let fontDirectory = process.env.LOCALSNAP_FONT_DIR || null
 
 /** Point the renderer at the directory containing the bundled JetBrains Mono files. */
 export function configure(options = {}) {
@@ -67,7 +67,7 @@ function fontFiles() {
   for (const file of files) {
     if (!fs.existsSync(file)) {
       throw new Error(
-        `Bundled font not found: ${file}. Reinstall codesnap-local or set CODESNAP_FONT_DIR.`,
+        `Bundled font not found: ${file}. Reinstall localsnap or set LOCALSNAP_FONT_DIR.`,
       )
     }
   }

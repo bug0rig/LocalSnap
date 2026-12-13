@@ -45,22 +45,22 @@ function writeJson(file, value) {
 }
 
 function installBinary() {
-  const built = path.join(root, 'dist', 'codesnap.cjs')
+  const built = path.join(root, 'dist', 'localsnap.cjs')
   if (!fs.existsSync(built)) {
-    console.error('dist/codesnap.cjs is missing. Run `npm run build` first.')
+    console.error('dist/localsnap.cjs is missing. Run `npm run build` first.')
     process.exit(1)
   }
   fs.mkdirSync(binDirectory, { recursive: true })
 
   if (process.platform === 'win32') {
-    const wrapper = path.join(binDirectory, 'codesnap-local.cmd')
+    const wrapper = path.join(binDirectory, 'localsnap.cmd')
     const backupFile = backup(wrapper)
     fs.writeFileSync(wrapper, `@echo off\r\nnode "${built}" %*\r\n`, 'utf8')
-    return { command: 'codesnap-local', wrapper, backup: backupFile }
+    return { command: 'localsnap', wrapper, backup: backupFile }
   }
 
-  const link = path.join(binDirectory, 'codesnap-local')
-  const target = path.join(root, 'bin', 'codesnap-local')
+  const link = path.join(binDirectory, 'localsnap')
+  const target = path.join(root, 'bin', 'localsnap')
   let backupFile = null
   try {
     const stat = fs.lstatSync(link)
@@ -69,7 +69,7 @@ function installBinary() {
       fs.rmSync(link, { force: true })
     } else if (fs.readlinkSync(link) === target) {
       fs.chmodSync(target, 0o755)
-      return { command: 'codesnap-local', wrapper: link, backup: null }
+      return { command: 'localsnap', wrapper: link, backup: null }
     } else {
       fs.rmSync(link, { force: true })
     }
@@ -78,7 +78,7 @@ function installBinary() {
   }
   fs.symlinkSync(target, link)
   fs.chmodSync(target, 0o755)
-  return { command: 'codesnap-local', wrapper: link, backup: backupFile }
+  return { command: 'localsnap', wrapper: link, backup: backupFile }
 }
 
 function installTasks(command) {
@@ -98,7 +98,11 @@ function installTasks(command) {
   }
   if (!Array.isArray(existing)) throw new Error(`${tasksPath} is not a JSON array.`)
 
-  const kept = existing.filter(task => !String(task?.label || '').startsWith('CodeSnap:'))
+  const kept = existing.filter(task => {
+    const label = String(task?.label || '')
+    // Drop our own tasks before re-adding them. "CodeSnap:" was the old name.
+    return !label.startsWith('LocalSnap:') && !label.startsWith('CodeSnap:')
+  })
   const backupFile = backup(tasksPath)
   writeJson(tasksPath, [...kept, ...template])
   return { count: template.length, backup: backupFile }
@@ -120,6 +124,16 @@ function installKeymap() {
     }
   }
   if (!Array.isArray(keymap)) throw new Error(`${keymapPath} is not a JSON array.`)
+
+  // Remove bindings that point at the pre-rename "CodeSnap:" tasks so the
+  // keys can be rebound to LocalSnap below.
+  for (const entry of keymap) {
+    if (!entry || typeof entry !== 'object') continue
+    if (!entry.bindings || typeof entry.bindings !== 'object') continue
+    for (const [key, value] of Object.entries(entry.bindings)) {
+      if (JSON.stringify(value).includes('CodeSnap:')) delete entry.bindings[key]
+    }
+  }
 
   const alreadyBound = new Set()
   for (const entry of keymap) {
@@ -176,7 +190,7 @@ if (!pathEntries.includes(binDirectory)) {
 try {
   const tasks = installTasks(binary.command)
   console.log(
-    `Tasks    ${tasks.count} CodeSnap tasks in ${tasksPath}${tasks.backup ? ` (backup: ${tasks.backup})` : ''}`,
+    `Tasks    ${tasks.count} LocalSnap tasks in ${tasksPath}${tasks.backup ? ` (backup: ${tasks.backup})` : ''}`,
   )
 } catch (error) {
   console.error(`Tasks: ${error.message}`)

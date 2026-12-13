@@ -7,7 +7,7 @@ function build(overrides = {}) {
   return buildPreviewHtml({
     dataUri: 'data:image/png;base64,iVBORw0KGgo=',
     title: 'main.ts',
-    filePath: '/tmp/codesnap-main.png',
+    filePath: '/tmp/localsnap-main.png',
     width: 800,
     height: 400,
     lineCount: 12,

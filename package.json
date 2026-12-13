@@ -1,12 +1,12 @@
 {
-  "name": "codesnap-local",
+  "name": "localsnap",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "Fully local code screenshots for VS Code and Zed. No network, no telemetry.",
   "license": "MIT",
   "bin": {
-    "codesnap-local": "bin/codesnap-local"
+    "localsnap": "bin/localsnap"
   },
   "scripts": {
     "build": "node scripts/build.mjs",

@@ -18,7 +18,7 @@ function copyFonts(destination) {
 async function buildCli() {
   fs.rmSync(path.join(root, 'dist'), { recursive: true, force: true })
   fs.mkdirSync(path.join(root, 'dist'), { recursive: true })
-  const outfile = path.join(root, 'dist', 'codesnap.cjs')
+  const outfile = path.join(root, 'dist', 'localsnap.cjs')
   await esbuild.build({
     entryPoints: [path.join(root, 'src', 'cli.js')],
     outfile,
@@ -32,8 +32,8 @@ async function buildCli() {
     logLevel: 'warning',
   })
   copyFonts(path.join(root, 'dist', 'fonts'))
-  fs.chmodSync(path.join(root, 'bin', 'codesnap-local'), 0o755)
-  console.log(`CLI      dist/codesnap.cjs (${size(outfile)})`)
+  fs.chmodSync(path.join(root, 'bin', 'localsnap'), 0o755)
+  console.log(`CLI      dist/localsnap.cjs (${size(outfile)})`)
 }
 
 function stageResvg(destination) {
