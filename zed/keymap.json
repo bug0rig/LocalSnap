@@ -1,0 +1,15 @@
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "alt-c": [
+        "task::Spawn",
+        { "task_name": "CodeSnap: capture selection or file" }
+      ],
+      "alt-shift-c": [
+        "task::Spawn",
+        { "task_name": "CodeSnap: capture whole file" }
+      ]
+    }
+  }
+]

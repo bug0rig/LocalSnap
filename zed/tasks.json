@@ -1,0 +1,24 @@
+[
+  {
+    "label": "CodeSnap: capture selection or file",
+    "command": "codesnap-local",
+    "args": ["--zed", "--require-clipboard"],
+    "reveal": "no_focus",
+    "hide": "on_success",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": true,
+    "show_summary": false,
+    "show_command": false
+  },
+  {
+    "label": "CodeSnap: capture whole file",
+    "command": "codesnap-local",
+    "args": ["--zed", "--whole-file", "--require-clipboard"],
+    "reveal": "no_focus",
+    "hide": "on_success",
+    "use_new_terminal": true,
+    "allow_concurrent_runs": true,
+    "show_summary": false,
+    "show_command": false
+  }
+]

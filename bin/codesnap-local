@@ -1,0 +1,16 @@
+#!/bin/sh
+# Thin wrapper so the CLI can live in a package with "type": "module".
+# Resolve symlinks (the Zed installer links this file into ~/.local/bin) so
+# the bundled dist/codesnap.cjs is found relative to the real location.
+set -eu
+wrapper=$0
+while [ -L "$wrapper" ]; do
+  directory=$(CDPATH= cd -- "$(dirname -- "$wrapper")" && pwd)
+  link=$(readlink -- "$wrapper")
+  case $link in
+    /*) wrapper=$link ;;
+    *) wrapper=$directory/$link ;;
+  esac
+done
+DIR=$(CDPATH= cd -- "$(dirname -- "$wrapper")" && pwd)
+exec "${CODESNAP_NODE:-node}" "$DIR/../dist/codesnap.cjs" "$@"

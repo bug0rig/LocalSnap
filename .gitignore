@@ -1,0 +1,8 @@
+node_modules/
+dist/
+vscode/dist/
+vscode/README.md
+vscode/LICENSE
+*.vsix
+*.log
+.DS_Store
