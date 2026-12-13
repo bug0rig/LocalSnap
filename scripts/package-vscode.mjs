@@ -17,6 +17,13 @@ for (const file of ['README.md', 'LICENSE']) {
   if (fs.existsSync(from)) fs.copyFileSync(from, path.join(source, file))
 }
 
+// The README references screenshots with relative paths.
+const assets = path.join(root, 'assets')
+if (fs.existsSync(assets)) {
+  fs.rmSync(path.join(source, 'assets'), { recursive: true, force: true })
+  fs.cpSync(assets, path.join(source, 'assets'), { recursive: true })
+}
+
 const vsce = path.join(
   root,
   'node_modules',

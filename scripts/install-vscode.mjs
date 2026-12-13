@@ -31,6 +31,8 @@ for (const file of ['package.json', 'icon.png', 'README.md', 'LICENSE']) {
   const from = path.join(source, file)
   if (fs.existsSync(from)) fs.copyFileSync(from, path.join(target, file))
 }
+const assets = path.join(root, 'assets')
+if (fs.existsSync(assets)) fs.cpSync(assets, path.join(target, 'assets'), { recursive: true })
 fs.cpSync(path.join(source, 'dist'), path.join(target, 'dist'), { recursive: true })
 
 console.log(`Installed CodeSnap Local to:\n  ${target}\n`)

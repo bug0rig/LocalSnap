@@ -3,6 +3,7 @@ dist/
 vscode/dist/
 vscode/README.md
 vscode/LICENSE
+vscode/assets/
 *.vsix
 *.log
 .DS_Store
