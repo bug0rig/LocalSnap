@@ -2,12 +2,15 @@
 
 ![CodeSnap Local output: a Rust snippet on a Catppuccin Mocha background](assets/hero.png)
 
+[English](README.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md) · [Website](https://bug0rig.github.io/LocalSnap/)
+
 **Beautiful code screenshots, rendered entirely on your machine.** No uploads, no accounts, no telemetry, and no network calls at runtime. Built for VS Code and Zed, with a standalone CLI for everything else.
 
 [![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20macOS%20%7C%20Windows-2f81f7?style=flat-square)](#requirements)
-[![Node](https://img.shields.io/badge/node-%E2%89%A518-3fb950?style=flat-square)](#requirements)
+[![Node](https://img.shields.io/badge/node-%E2%89%A520-3fb950?style=flat-square)](#requirements)
 [![License](https://img.shields.io/badge/license-MIT-a371f7?style=flat-square)](#license)
-[![Telemetry](https://img.shields.io/badge/telemetry-none-ff7b72?style=flat-square)](#what-stays-local)
+[![CI](https://github.com/bug0rig/LocalSnap/actions/workflows/ci.yml/badge.svg)](https://github.com/bug0rig/LocalSnap/actions/workflows/ci.yml)
+[![Site](https://github.com/bug0rig/LocalSnap/actions/workflows/pages.yml/badge.svg)](https://bug0rig.github.io/LocalSnap/)
 
 Your source code is turned into an SVG, then rasterised to PNG with [resvg](https://github.com/linebender/resvg). Syntax highlighting comes from locally bundled [Shiki](https://shiki.style) grammars and themes. There is no browser, no screenshot service, and nothing to log into.
 
@@ -67,7 +70,7 @@ Copied to clipboard (wl-copy)
 
 ## Requirements
 
-- **Node.js 18 or newer.** Needed to build the CLI and extension.
+- **Node.js 20 or newer.** Needed to build the CLI and extension.
 - **A clipboard helper on Linux.** Wayland uses `wl-copy` (from `wl-clipboard`), X11 uses `xclip`. Without one, the PNG is still saved to disk; only the clipboard copy is skipped.
 - On Wayland, `xclip` can only fill the X11/XWayland clipboard. Native Wayland apps such as Zed may not see the image, so `wl-copy` is strongly preferred.
 
@@ -348,6 +351,8 @@ Everything in the screenshot path is local:
 npm test           # unit + end-to-end tests
 npm run build      # bundle the CLI and the VS Code extension
 npm run package:vscode
+npm run build:site # generate the GitHub Pages site into _site/
+npm run preview:site
 ```
 
 Source layout:
@@ -356,7 +361,11 @@ Source layout:
 - `src/cli.js` — standalone CLI
 - `src/vscode/` — extension host and preview webview
 - `zed/` — task and keymap templates
-- `scripts/` — build, install and VSIX packaging scripts
+- `site/` — GitHub Pages template and English/Russian/Chinese copy
+- `scripts/` — build, install, VSIX packaging and site generation scripts
+- `.github/workflows/` — CI, Pages deployment and tagged releases
+
+GitHub Actions runs the tests and builds the CLI on Node 20 and 22, packages the VSIX, deploys the site from `main`, and attaches a VSIX to every `v*` tag.
 
 To add a theme, import it in `src/core/themes.js` and add it to the dark or light module list. To add a language, import its grammar in `src/core/languages.js`, register it in `BY_ID`, and add any file extensions to `EXTENSIONS` in `src/cli.js`.
 

@@ -10,6 +10,8 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "preview:site": "node scripts/build-site.mjs && node scripts/serve-site.mjs",
     "test": "node --test test/*.test.js",
     "install:vscode": "node scripts/install-vscode.mjs",
     "install:zed": "node scripts/install-zed.mjs",
@@ -25,6 +27,6 @@
     "esbuild": "^0.28.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   }
 }

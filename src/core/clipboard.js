@@ -39,12 +39,20 @@ function spawnImageHelper(command, args, png) {
       return
     }
     let settled = false
+    let timer
     const finish = value => {
       if (settled) return
       settled = true
+      clearTimeout(timer)
       resolve(value)
     }
+    timer = setTimeout(() => finish(result(false, command, 'timed out')), 3000)
+    timer.unref?.()
     child.once('error', error => finish(result(false, command, error)))
+    // A helper may exit before reading the image (for example when the display
+    // is unavailable). Without this listener the stream's EPIPE becomes an
+    // unhandled 'error' event and takes the whole process down.
+    child.stdin.on('error', error => finish(result(false, command, error)))
     child.once('spawn', () => {
       child.stdin.end(png, error => {
         if (error) finish(result(false, command, error))
@@ -54,7 +62,6 @@ function spawnImageHelper(command, args, png) {
         }
       })
     })
-    setTimeout(() => finish(result(false, command, 'timed out')), 3000)
   })
 }
 

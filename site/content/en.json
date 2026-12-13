@@ -1,0 +1,137 @@
+{
+  "skip": "Skip to content",
+  "meta": {
+    "title": "CodeSnap Local — code screenshots that never leave your machine",
+    "description": "Beautiful code screenshots for VS Code, Zed and the CLI. Rendered locally with Shiki and resvg. No uploads, accounts or telemetry."
+  },
+  "nav": {
+    "label": "Main",
+    "features": "Features",
+    "themes": "Themes",
+    "install": "Install",
+    "github": "GitHub",
+    "language": "Language",
+    "menu": "Menu"
+  },
+  "hero": {
+    "eyebrow": "Local-first code screenshots",
+    "title": "Code screenshots that never leave your machine.",
+    "lede": "CodeSnap Local turns a selection into a PNG with your editor's theme and font. One keystroke in VS Code or Zed, one command in the CLI. No uploads, accounts or telemetry.",
+    "cta": "Install CodeSnap Local",
+    "secondary": "View on GitHub",
+    "note": "Node 20+ · MIT · VS Code, Zed and the CLI",
+    "alt": "A Rust code snippet rendered as a PNG with the Catppuccin Mocha theme, traffic-light dots, line numbers and a soft gradient background.",
+    "caption": "Actual output · Rust · Catppuccin Mocha · 2× scale"
+  },
+  "features": {
+    "label": "01 / Features",
+    "title": "A screenshot tool that stays out of the way.",
+    "lede": "It gets the small things right: your theme, your font, your line numbers, and no round trip to a server.",
+    "items": [
+      {
+        "title": "Your editor's look",
+        "body": "Theme colours, font family, font size, line height and tab width are read from VS Code or Zed. Bundled JetBrains Mono and GitHub Dark are only fallbacks."
+      },
+      {
+        "title": "33 themes, 64 grammars",
+        "body": "Shiki themes and TextMate grammars ship with the build. Nothing is fetched while you capture."
+      },
+      {
+        "title": "Every detail adjustable",
+        "body": "Scale, padding, radius, wrapping, line numbers, window frame, title, shadow and watermark."
+      },
+      {
+        "title": "Live preview",
+        "body": "Change the theme, scale and background in the VS Code preview, then copy or save the result."
+      },
+      {
+        "title": "Clipboard and file",
+        "body": "Send the PNG to the clipboard, save it to disk, or both. The CLI prints clean paths for scripts."
+      },
+      {
+        "title": "One renderer",
+        "body": "VS Code, Zed and the CLI share the same local SVG → PNG pipeline."
+      }
+    ]
+  },
+  "themes": {
+    "label": "02 / Themes",
+    "title": "Thirty-three themes. None of them phone home.",
+    "lede": "Dark and light, from GitHub and Catppuccin to Gruvbox, Nord and Solarized. If your editor theme is installed locally, CodeSnap Local can read its colours too.",
+    "alt": "Four CodeSnap Local captures side by side: Catppuccin Mocha, GitHub Dark, Tokyo Night and Gruvbox Light.",
+    "caption": "Catppuccin Mocha · GitHub Dark · Tokyo Night · Gruvbox Light",
+    "stat_1": "bundled themes",
+    "stat_2": "bundled languages",
+    "stat_3": "runtime requests",
+    "note": "Use the built-in preview in VS Code or pass --theme on the CLI. Nothing needs to be installed twice."
+  },
+  "install": {
+    "label": "03 / Install",
+    "title": "Three ways in. The same renderer.",
+    "lede": "Build from source, then install the front end you use. The CLI is already there.",
+    "quick_label": "Clone and build",
+    "quick_code": [
+      "git clone https://github.com/bug0rig/LocalSnap.git",
+      "cd LocalSnap",
+      "npm install && npm run build"
+    ],
+    "cards": [
+      {
+        "name": "VS Code",
+        "body": "Installs into the first VS Code, VSCodium, Cursor or Windsurf extensions directory. Reload the window, then press Ctrl+Alt+C or Cmd+Alt+C.",
+        "code": "npm run install:vscode"
+      },
+      {
+        "name": "Zed",
+        "body": "Links the CLI, adds two tasks and binds Alt+C and Alt+Shift+C. Existing keybindings are left alone.",
+        "code": "npm run install:zed"
+      },
+      {
+        "name": "CLI",
+        "body": "Capture a file, a line range, stdin or inline text. Paths print cleanly for scripts.",
+        "code": "./bin/codesnap-local --file src/main.rs --lines 10-40"
+      }
+    ],
+    "note": "Node 20 or newer. On Wayland, install wl-clipboard so Zed and native apps can read the image from the clipboard.",
+    "docs": "Read the full documentation",
+    "copy_label": "Copy command",
+    "copy_failed": "Copy failed",
+    "copied": "Copied"
+  },
+  "local": {
+    "label": "04 / Local by design",
+    "title": "The only upload is the one you make yourself.",
+    "lede": "CodeSnap Local renders SVG with Shiki tokens, then rasterises it with resvg. Editor settings come from local config files. There is no browser engine and no screenshot service.",
+    "terminal_title": "zsh — codesnap-local",
+    "points": [
+      {
+        "title": "Bundled, not fetched",
+        "body": "Grammars and themes are part of the build."
+      },
+      {
+        "title": "Local settings only",
+        "body": "Reads ~/.config/zed and VS Code's settings.json."
+      },
+      {
+        "title": "No runtime HTTP",
+        "body": "The optional wl-clipboard build is the only network step."
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "Local-first code screenshots for VS Code, Zed and the CLI.",
+    "product_heading": "Product",
+    "product_features": "Features",
+    "product_themes": "Themes",
+    "product_install": "Install",
+    "docs_heading": "Docs",
+    "docs_readme": "README",
+    "docs_issues": "Issues",
+    "docs_releases": "Releases",
+    "language_heading": "Language",
+    "license": "MIT licensed",
+    "built": "Built with Shiki and resvg. No cookies, analytics or CDN fonts on this page.",
+    "copyright": "© 2026 bug0rig",
+    "top": "Back to top"
+  }
+}

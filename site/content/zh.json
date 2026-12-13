@@ -1,0 +1,137 @@
+{
+  "skip": "跳到正文",
+  "meta": {
+    "title": "CodeSnap Local — 代码截图，永不离开你的电脑",
+    "description": "为 VS Code、Zed 和 CLI 打造的代码截图工具。使用 Shiki 和 resvg 在本地完成渲染，不上传、不注册、无遥测。"
+  },
+  "nav": {
+    "label": "主导航",
+    "features": "功能",
+    "themes": "主题",
+    "install": "安装",
+    "github": "GitHub",
+    "language": "语言",
+    "menu": "菜单"
+  },
+  "hero": {
+    "eyebrow": "本地优先的代码截图",
+    "title": "代码截图，永远不离开你的电脑。",
+    "lede": "CodeSnap Local 用你编辑器当前的主题和字体，把选中的代码变成 PNG。在 VS Code 或 Zed 中按一个快捷键，在 CLI 中运行一条命令。不上传、不注册、无遥测。",
+    "cta": "安装 CodeSnap Local",
+    "secondary": "在 GitHub 查看",
+    "note": "Node 20+ · MIT · VS Code、Zed 和 CLI",
+    "alt": "一段 Rust 代码渲染成的 PNG，使用 Catppuccin Mocha 主题，带窗口圆点、行号和柔和渐变背景。",
+    "caption": "实际输出 · Rust · Catppuccin Mocha · 2 倍缩放"
+  },
+  "features": {
+    "label": "01 / 功能",
+    "title": "一个不打扰你的截图工具。",
+    "lede": "它把细节做对：你的主题、你的字体、你的行号，而且不需要把代码发到服务器。",
+    "items": [
+      {
+        "title": "延续编辑器外观",
+        "body": "从 VS Code 或 Zed 读取主题配色、字体、字号、行高和 Tab 宽度。内置的 JetBrains Mono 和 GitHub Dark 只是回退方案。"
+      },
+      {
+        "title": "33 个主题，64 种语言",
+        "body": "Shiki 主题和 TextMate 语法随构建一起打包。截图时不会请求任何网络资源。"
+      },
+      {
+        "title": "每个细节都可调",
+        "body": "缩放、边距、圆角、自动换行、行号、窗口边框、标题、阴影和水印。"
+      },
+      {
+        "title": "实时预览",
+        "body": "在 VS Code 预览面板中调整主题、缩放和背景，然后复制或保存。"
+      },
+      {
+        "title": "剪贴板与文件",
+        "body": "把 PNG 复制到剪贴板、保存到磁盘，或两者都做。CLI 会输出路径，方便写脚本。"
+      },
+      {
+        "title": "同一个渲染器",
+        "body": "VS Code、Zed 和 CLI 共用同一条本地 SVG → PNG 流程。"
+      }
+    ]
+  },
+  "themes": {
+    "label": "02 / 主题",
+    "title": "三十三个主题，没有一个会联网。",
+    "lede": "深色和浅色都有：GitHub、Catppuccin、Gruvbox、Nord、Solarized 等等。如果你本地安装了编辑器主题，CodeSnap Local 也能读取它的配色。",
+    "alt": "四张 CodeSnap Local 截图：Catppuccin Mocha、GitHub Dark、Tokyo Night 和 Gruvbox Light。",
+    "caption": "Catppuccin Mocha · GitHub Dark · Tokyo Night · Gruvbox Light",
+    "stat_1": "内置主题",
+    "stat_2": "内置语言",
+    "stat_3": "运行时请求",
+    "note": "使用 VS Code 的内置预览，或在 CLI 中传入 --theme。不需要安装两次。"
+  },
+  "install": {
+    "label": "03 / 安装",
+    "title": "三种入口，同一个渲染器。",
+    "lede": "从源码构建，然后安装你使用的界面。CLI 已经准备好。",
+    "quick_label": "克隆并构建",
+    "quick_code": [
+      "git clone https://github.com/bug0rig/LocalSnap.git",
+      "cd LocalSnap",
+      "npm install && npm run build"
+    ],
+    "cards": [
+      {
+        "name": "VS Code",
+        "body": "安装到第一个检测到的 VS Code、VSCodium、Cursor 或 Windsurf 扩展目录。重载窗口，然后按 Ctrl+Alt+C 或 Cmd+Alt+C。",
+        "code": "npm run install:vscode"
+      },
+      {
+        "name": "Zed",
+        "body": "链接 CLI，添加两个任务，并绑定 Alt+C 和 Alt+Shift+C。已有快捷键不会被改动。",
+        "code": "npm run install:zed"
+      },
+      {
+        "name": "CLI",
+        "body": "截取文件、行范围、标准输入或命令行文本。路径会干净地输出，方便脚本使用。",
+        "code": "./bin/codesnap-local --file src/main.rs --lines 10-40"
+      }
+    ],
+    "note": "需要 Node 20 或更高版本。Wayland 下请安装 wl-clipboard，Zed 和其他原生应用才能从剪贴板读取图片。",
+    "docs": "完整文档",
+    "copy_label": "复制命令",
+    "copy_failed": "复制失败",
+    "copied": "已复制"
+  },
+  "local": {
+    "label": "04 / 本地优先",
+    "title": "唯一的上传，是你自己动手的那次。",
+    "lede": "CodeSnap Local 先用 Shiki token 生成 SVG，再用 resvg 光栅化为 PNG。编辑器设置来自本地配置文件。没有浏览器引擎，也没有截图服务。",
+    "terminal_title": "zsh — codesnap-local",
+    "points": [
+      {
+        "title": "随构建打包，不联网获取",
+        "body": "语法和主题都是构建的一部分。"
+      },
+      {
+        "title": "只读本地设置",
+        "body": "读取 ~/.config/zed 和 VS Code 的 settings.json。"
+      },
+      {
+        "title": "运行时无 HTTP 请求",
+        "body": "可选的 wl-clipboard 构建是唯一的联网步骤。"
+      }
+    ]
+  },
+  "footer": {
+    "tagline": "为 VS Code、Zed 和 CLI 打造的本地代码截图。",
+    "product_heading": "产品",
+    "product_features": "功能",
+    "product_themes": "主题",
+    "product_install": "安装",
+    "docs_heading": "文档",
+    "docs_readme": "README",
+    "docs_issues": "问题",
+    "docs_releases": "发布",
+    "language_heading": "语言",
+    "license": "MIT 许可证",
+    "built": "由 Shiki 和 resvg 驱动。本页不使用 Cookie、分析工具或 CDN 字体。",
+    "copyright": "© 2026 bug0rig",
+    "top": "回到顶部"
+  }
+}

@@ -17,11 +17,15 @@ for (const file of ['README.md', 'LICENSE']) {
   if (fs.existsSync(from)) fs.copyFileSync(from, path.join(source, file))
 }
 
-// The README references screenshots with relative paths.
+// The README references screenshots with relative paths. og.png is the social
+// preview for the website and does not belong in the extension package.
 const assets = path.join(root, 'assets')
 if (fs.existsSync(assets)) {
   fs.rmSync(path.join(source, 'assets'), { recursive: true, force: true })
-  fs.cpSync(assets, path.join(source, 'assets'), { recursive: true })
+  fs.cpSync(assets, path.join(source, 'assets'), {
+    recursive: true,
+    filter: (file) => path.basename(file) !== 'og.png',
+  })
 }
 
 const vsce = path.join(
